@@ -138,6 +138,7 @@ function go(id) {
     kalk: ['Kalkulator', 'Nadpłata kredytu, ulga IKZE i inne obliczenia liczone lokalnie.', 'Pojawi się w etapie 5.']
   };
   if (id === 'ust') { view.replaceChildren(...banner); viewSettings(); return; }
+  if (window.SK.views && window.SK.views[id]) { view.replaceChildren(...banner); window.SK.views[id](); return; }
   const [t, d, s] = placeholders[id];
   view.replaceChildren(...banner, el('h1', {}, t), el('div', { class: 'card empty' }, el('p', {}, d), el('p', { class: 'muted' }, s)));
 }
@@ -166,7 +167,7 @@ async function viewSettings() {
     ...[['auto', 'Jak w systemie'], ['light', 'Jasny'], ['dark', 'Ciemny']].map(([v, l]) => el('option', { value: v, selected: (store.get('theme') || 'auto') === v }, l)));
   const off = el('input', { type: 'checkbox', checked: store.get('offline') !== '0', onchange: e => {
     store.set('offline', e.target.checked ? '1' : '0');
-    if (!e.target.checked) store.del('cache');
+    if (!e.target.checked) { store.del('cache'); store.del('data'); }
   } });
 
   view.append(el('h1', {}, 'Ustawienia'), hhCard,
@@ -199,7 +200,7 @@ async function loadPending(box, knownNames) {
 }
 
 async function signOut() {
-  store.del('cache');
+  store.del('cache'); store.del('data');
   await sb.auth.signOut();
   state.user = null; state.hh = null;
   renderAuth();
@@ -243,6 +244,7 @@ function registerSW() {
 
 if (sb) sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') renderAuth(); });
 window.addEventListener('online', () => state.offline && boot());
+window.SK = { el, toast, sb, state, store, go };
 registerSW();
 boot();
 })();
