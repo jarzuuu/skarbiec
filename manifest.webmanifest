@@ -1,0 +1,12 @@
+{
+  "name": "Skarbiec",
+  "short_name": "Skarbiec",
+  "description": "Budżet domowy, majątek i kalkulatory",
+  "lang": "pl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#14302b",
+  "theme_color": "#14302b",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
