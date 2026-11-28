@@ -1,8 +1,10 @@
 (() => {
 'use strict';
 const C = window.SKARBIEC_CONFIG || {};
-const configured = C.SUPABASE_URL && !C.SUPABASE_URL.includes('TWOJ');
-const sb = configured ? supabase.createClient(C.SUPABASE_URL, C.SUPABASE_KEY) : null;
+// Adres projektu: bez spacji, bez końcowego "/" i bez dopisków /rest/v1 lub /auth/v1
+const baseUrl = (C.SUPABASE_URL || '').trim().replace(/\/(rest|auth)\/v1.*$/, '').replace(/\/+$/, '');
+const configured = baseUrl && !baseUrl.includes('TWOJ');
+const sb = configured ? supabase.createClient(baseUrl, (C.SUPABASE_KEY || '').trim()) : null;
 const view = document.getElementById('view');
 const tabs = document.getElementById('tabs');
 const state = { user: null, hh: null, offline: false, tab: 'start' };
