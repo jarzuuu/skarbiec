@@ -143,6 +143,7 @@ function go(id) {
   view.replaceChildren(...banner, el('h1', {}, t), el('div', { class: 'card empty' }, el('p', {}, d), el('p', { class: 'muted' }, s)));
 }
 function openAdd() {
+  if (window.SK.openAdd) return window.SK.openAdd();
   const d = el('dialog', {}, el('h2', {}, 'Szybkie dodawanie'),
     el('p', { class: 'muted' }, 'Wydatek, przychód i wpis wartości dodamy w kolejnych etapach.'),
     el('button', { class: 'btn', onclick: () => { d.close(); d.remove(); } }, 'Zamknij'));

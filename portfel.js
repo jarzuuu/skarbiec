@@ -77,13 +77,13 @@ function calc() {
 const refresh = () => window.SK.go(state.tab);
 
 // ---------- okno z formularzem ----------
-function modal(title, fields, save) {
+function modal(title, fields, save, after) {
   const d = el('dialog', {});
   const close = () => { d.close(); d.remove(); };
   const f = el('form', { onsubmit: async e => {
     e.preventDefault();
     const b = f.querySelector('.save'); b.disabled = true;
-    try { await save(); close(); refresh(); } catch (err) { toast(err.message || 'Nie udało się zapisać.'); } finally { b.disabled = false; }
+    try { await save(); close(); (after || refresh)(); } catch (err) { toast(err.message || 'Nie udało się zapisać.'); } finally { b.disabled = false; }
   } }, el('h2', {}, title), fields,
     el('div', { class: 'row' }, el('button', { class: 'btn save', type: 'submit' }, 'Zapisz'), el('button', { class: 'btn ghost', type: 'button', onclick: close }, 'Anuluj')));
   d.append(f); document.body.append(d); d.showModal();
@@ -165,7 +165,7 @@ function valueDialog(p, last, lastRate) {
 // ---------- paski proporcji ----------
 function bars(title, entries) {
   const list = entries.filter(e => e[1] > 0).sort((a, b) => b[1] - a[1]);
-  const total = list.reduce((s, e) => s + e[1], 0); if (!total) return null;
+  const total = list.reduce((s, e) => s + e[1], 0); if (!total) return '';
   const bar = el('div', { class: 'bar', role: 'img', 'aria-label': title });
   list.forEach((e, i) => { const s = el('span', { class: 'c' + (i % 8) }); s.style.width = (e[1] / total * 100) + '%'; bar.append(s); });
   return el('section', { class: 'card' }, el('h2', {}, title), bar,
@@ -178,9 +178,10 @@ async function start() {
   view.append(el('h1', {}, 'Start'), root);
   try { await load(); } catch { root.replaceChildren(el('p', {}, 'Nie udało się wczytać danych. Sprawdź połączenie.')); return; }
   const c = calc();
+  const tile = window.SK.expenseTile ? await window.SK.expenseTile() : null;
   if (!state.data.positions.length) {
     root.replaceChildren(el('div', { class: 'card empty' }, el('p', {}, 'Dodaj pierwszą pozycję majątku, np. konto lub kredyt.'),
-      el('button', { class: 'btn', onclick: () => window.SK.go('portfel') }, 'Przejdź do Portfela')));
+      el('button', { class: 'btn', onclick: () => window.SK.go('portfel') }, 'Przejdź do Portfela')), tile || '');
     return;
   }
   const age = c.newest ? daysAgo(c.newest) : null;
@@ -192,7 +193,8 @@ async function start() {
       el('button', { class: 'btn ghost', onclick: () => window.SK.go('portfel') }, 'Zaktualizuj wartości')),
     bars('Z czego składa się majątek', Object.entries(c.byKind).map(([k, v]) => [KINDS[k], v])),
     bars('Do czego służą środki', Object.entries(c.byRole).map(([k, v]) => [ROLES[k], v])),
-    bars('Jak pracują środki', Object.entries(c.byHold).map(([k, v]) => [HOLD_SHORT[k], v])));
+    bars('Jak pracują środki', Object.entries(c.byHold).map(([k, v]) => [HOLD_SHORT[k], v])),
+    tile || '');
 }
 
 async function portfel() {
@@ -235,5 +237,6 @@ async function portfel() {
   draw();
 }
 
+window.SK.ui = { modal, fld, opts, money, num, today };
 window.SK.views = { start, portfel };
 })();
