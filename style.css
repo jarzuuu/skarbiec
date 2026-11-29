@@ -53,3 +53,6 @@ dialog form{max-height:80vh;overflow:auto}
 .entry{display:grid;grid-template-columns:auto 1fr auto;gap:8px;padding:6px 0;border-top:1px solid var(--line);align-items:center}
 .entry .row{grid-column:1/-1;margin:0}
 .btn.sm{padding:4px 10px;margin:0;font-size:.85rem}
+.item{padding:10px 0;border-top:1px solid var(--line)}
+.item .row{margin-top:4px}
+.list li.due{border-left:4px solid var(--brass);padding-left:8px}

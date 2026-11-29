@@ -178,7 +178,7 @@ async function start() {
   view.append(el('h1', {}, 'Start'), root);
   try { await load(); } catch { root.replaceChildren(el('p', {}, 'Nie udało się wczytać danych. Sprawdź połączenie.')); return; }
   const c = calc();
-  const tile = window.SK.expenseTile ? await window.SK.expenseTile() : null;
+  const tile = el('div', {}, ...(await Promise.all([window.SK.expenseTile && window.SK.expenseTile(), window.SK.moreTile && window.SK.moreTile()].map(p => Promise.resolve(p).catch(() => null)))).filter(Boolean));
   if (!state.data.positions.length) {
     root.replaceChildren(el('div', { class: 'card empty' }, el('p', {}, 'Dodaj pierwszą pozycję majątku, np. konto lub kredyt.'),
       el('button', { class: 'btn', onclick: () => window.SK.go('portfel') }, 'Przejdź do Portfela')), tile || '');
