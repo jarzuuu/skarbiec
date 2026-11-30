@@ -119,6 +119,7 @@ function menu() {
   view.append(el('h1', {}, 'Kalkulator'), el('p', { class: 'muted' }, 'Obliczenia liczone lokalnie w przeglądarce. Nic nie jest wysyłane na zewnątrz.'),
     item('Nadpłata kredytu', 'Ile oszczędzisz na odsetkach i o ile skrócisz kredyt albo zmniejszysz ratę, także przy zmiennej stopie.', overpay),
     item('Koszt pieniądza', 'Ile tracisz na koncie bez odsetek, a ile dają obligacje albo nadpłata kredytu.', koszt),
+    window.SK.openLoans ? item('Kredyt: harmonogram', 'Pełny harmonogram ze zmienną stopą, dodatkami, nadpłatami i zawieszeniami spłaty.', () => window.SK.openLoans()) : '',
     el('div', { class: 'card empty' }, el('p', { class: 'muted' }, 'IKZE, JDG, wspólne rozliczenie i ulgi na dzieci: wkrótce. Wymagają aktualnych progów i limitów podatkowych.')));
 }
 window.SK.views.kalk = menu;

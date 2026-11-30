@@ -59,3 +59,14 @@ dialog form{max-height:80vh;overflow:auto}
 .result{border:2px solid var(--brass)}
 .result .big{color:var(--accent)}
 .row input{flex:1;min-width:110px;width:auto}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.stat span{display:block;font-size:.8rem;color:var(--muted)}.stat strong{font-size:1.1rem}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.actions .btn{margin:0}
+details.card>summary{margin:0}
+.sched .srow{border-top:1px solid var(--line)}
+.sched summary,.sched .head{display:grid;grid-template-columns:1.1fr 1fr 1fr 1.2fr;gap:6px;padding:9px 0;margin:0;color:var(--ink);font-variant-numeric:tabular-nums}
+.sched .head{color:var(--muted);font-size:.8rem;border-top:0}
+.sched span:not(:first-child){text-align:right}
+.sched .forecast summary{color:var(--muted)}.sched .suspended{background:var(--tint)}
+.sched .detail{padding:0 0 10px;color:var(--muted);font-size:.88rem}
+@media (min-width:900px){main{max-width:980px}.stats{grid-template-columns:repeat(4,1fr)}.actions{grid-template-columns:repeat(5,1fr)}}
