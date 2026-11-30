@@ -56,3 +56,6 @@ dialog form{max-height:80vh;overflow:auto}
 .item{padding:10px 0;border-top:1px solid var(--line)}
 .item .row{margin-top:4px}
 .list li.due{border-left:4px solid var(--brass);padding-left:8px}
+.result{border:2px solid var(--brass)}
+.result .big{color:var(--accent)}
+.row input{flex:1;min-width:110px;width:auto}

@@ -237,6 +237,6 @@ async function portfel() {
   draw();
 }
 
-window.SK.ui = { modal, fld, opts, money, num, today };
+window.SK.ui = { modal, fld, opts, money, num, today, load, calc };
 window.SK.views = { start, portfel };
 })();
