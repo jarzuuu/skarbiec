@@ -89,7 +89,7 @@ async function koszt() {
   const { c, loans } = await prep();
   let cash = 0, lrate = '', lbal = 0;
   if (c) {
-    for (const p of state.data.positions) { const v = c.latest[p.id]; if (p.kind === 'cash' && p.include_in_net && v && (!c.rate[p.id] || Number(c.rate[p.id].rate) === 0)) cash += Number(v.amount); }
+    for (const p of state.data.positions) { const v = c.latest[p.id]; if (((state.data.classes || []).find(x => x.id === p.class_id) || {}).key === 'cash' && p.include_in_net && v && (!c.rate[p.id] || Number(c.rate[p.id].rate) === 0)) cash += Number(v.amount); }
     for (const p of loans) { const r = c.rate[p.id]; if (r && Number(r.rate) > Number(lrate || 0)) lrate = r.rate; if (c.latest[p.id]) lbal += Number(c.latest[p.id].amount); }
   }
   const k = inp('Kwota', cash || ''), infl = inp('% rocznie'), bond = inp('% rocznie'), lr = inp('% rocznie', lrate), lb = inp('Saldo kredytu', lbal || '');
