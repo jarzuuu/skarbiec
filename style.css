@@ -72,3 +72,4 @@ details.card>summary{margin:0}
 @media (min-width:900px){main{max-width:980px}.stats{grid-template-columns:repeat(4,1fr)}.actions{grid-template-columns:repeat(5,1fr)}}
 .pr{display:flex;justify-content:space-between;gap:10px}
 .warnline{color:var(--danger);font-size:.9rem}
+.goal{margin-bottom:12px}.goal .bar{margin:.35rem 0}

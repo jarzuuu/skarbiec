@@ -223,6 +223,7 @@ async function boot() {
     if (error) throw error;
     state.hh = data ? { id: data.households.id, name: data.households.name, role: data.role } : null;
     state.offline = false;
+    if (state.hh) sb.rpc('process_subscriptions').then(r => { if (r.data > 0) toast(`Dodano ${r.data} wydatków z abonamentów.`); }, () => {});
     if (store.get('offline') !== '0') store.set('cache', JSON.stringify({ hh: state.hh, at: Date.now() }));
   } catch (e) {
     const c = store.get('cache');

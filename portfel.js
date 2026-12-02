@@ -217,7 +217,7 @@ async function start() {
   view.append(el('h1', {}, 'Start'), root);
   try { await load(); } catch { root.replaceChildren(el('p', {}, 'Nie udało się wczytać danych. Sprawdź połączenie.')); return; }
   const c = calc();
-  const tile = el('div', {}, ...(await Promise.all([window.SK.expenseTile && window.SK.expenseTile(), window.SK.moreTile && window.SK.moreTile()].map(p => Promise.resolve(p).catch(() => null)))).filter(Boolean));
+  const tile = el('div', {}, ...(await Promise.all([window.SK.goalsTile && window.SK.goalsTile(), window.SK.expenseTile && window.SK.expenseTile(), window.SK.moreTile && window.SK.moreTile()].map(p => Promise.resolve(p).catch(() => null)))).filter(Boolean));
   if (!state.data.positions.length) {
     root.replaceChildren(el('div', { class: 'card empty' }, el('p', {}, 'Dodaj pierwszą pozycję majątku, np. konto lub kredyt.'),
       el('button', { class: 'btn', onclick: () => window.SK.go('portfel') }, 'Przejdź do Portfela')), tile || '');
@@ -244,7 +244,7 @@ async function portfel() {
   const side = el('select', { onchange: e => { f.side = e.target.value; draw(); } }, ...opts({ all: 'Wszystko', assets: 'Aktywa', debts: 'Zobowiązania' }));
   const role = el('select', { onchange: e => { f.role = e.target.value; draw(); } }, el('option', { value: '' }, 'Każda rola'), ...opts(ROLES));
   root.append(el('div', { class: 'row' }, side, role), listBox);
-  view.append(el('h1', {}, 'Portfel'), el('div', { class: 'row' }, add, el('button', { class: 'btn ghost', disabled: state.offline, onclick: showClasses }, 'Klasy aktywów')), root);
+  view.append(el('h1', {}, 'Portfel'), el('div', { class: 'row' }, add, el('button', { class: 'btn ghost', disabled: state.offline, onclick: showClasses }, 'Klasy aktywów'), window.SK.showGoals ? el('button', { class: 'btn ghost', disabled: state.offline, onclick: () => window.SK.showGoals() }, 'Cele') : ''), root);
   listBox.append(el('p', { class: 'muted' }, 'Wczytuję…'));
   try { await load(); } catch { listBox.replaceChildren(el('p', {}, 'Nie udało się wczytać danych.')); return; }
   const c = calc();

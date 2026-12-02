@@ -77,7 +77,8 @@ async function showParams() {
   root.replaceChildren(
     el('section', { class: 'card' }, el('p', {}, 'Wartości używane w kalkulatorach: limity, stawki, stopy. Każda ma datę obowiązywania i źródło.'),
       missing.length ? el('p', { class: 'warnline' }, `Brakuje aktualnych wartości na ${year}: ${missing.length}.`) : el('p', { class: 'muted' }, 'Wszystkie roczne parametry mają wartość na ten rok.'),
-      admin ? el('div', { class: 'row' }, el('button', { class: 'btn', onclick: () => importDialog(showParams) }, 'Importuj JSON'), el('button', { class: 'btn ghost', onclick: forGem }, 'Skopiuj dane dla Gema')) : el('p', { class: 'muted' }, 'Parametry aktualizuje administrator aplikacji.')),
+      admin ? el('div', { class: 'row' }, el('button', { class: 'btn', onclick: () => importDialog(showParams) }, 'Importuj JSON'), el('button', { class: 'btn ghost', onclick: forGem }, 'Skopiuj dane dla Gema')) : el('div', {}, el('p', { class: 'muted' }, a.error ? `Nie udało się sprawdzić uprawnień: ${a.error.message}` : 'Parametry aktualizuje administrator aplikacji.'),
+        el('button', { class: 'btn ghost sm', onclick: async () => { const e = ((state.user && state.user.email) || '').replace(/'/g, "''"); const q = `insert into public.app_admins (user_id) select id from auth.users where lower(email) = lower('${e}') on conflict do nothing;`; try { await navigator.clipboard.writeText(q); toast('Skopiowano polecenie. Uruchom je w Supabase (SQL Editor), potem odśwież aplikację.'); } catch { toast('Nie udało się skopiować do schowka.'); } } }, 'Jestem administratorem, a nie widzę narzędzi'))),
     ...sections);
 }
 window.SK.showParams = showParams;

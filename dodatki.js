@@ -17,10 +17,11 @@ const MODS = {
     fields: [
       { k: 'name', l: 'Nazwa', t: 'text', req: 1 }, { k: 'amount', l: 'Kwota', t: 'num', req: 1 },
       { k: 'period', l: 'Płatność', t: 'sel', o: { monthly: 'Miesięcznie', quarterly: 'Kwartalnie', yearly: 'Rocznie' }, def: 'monthly' },
-      { k: 'notice_deadline_on', l: 'Wypowiedzieć do (data)', t: 'date' }, { k: 'contract_end_on', l: 'Koniec umowy', t: 'date' },
+      { k: 'next_payment_on', l: 'Najbliższa płatność (data). Aktywny abonament sam dodaje się do wydatków', t: 'date' }, { k: 'notice_deadline_on', l: 'Wypowiedzieć do (data)', t: 'date' }, { k: 'contract_end_on', l: 'Koniec umowy', t: 'date' },
       { k: 'auto_renews', l: 'Odnawia się automatycznie', t: 'bool', def: true }, { k: 'is_active', l: 'Aktywny', t: 'bool', def: true },
       { k: 'note', l: 'Notatka', t: 'text' }],
     row: r => [r.name, `${money(r.amount)} ${PER[r.period]}${r.is_active ? '' : ', nieaktywny'}`,
+      r.is_active && r.next_payment_on && `Najbliższa płatność ${r.next_payment_on}`,
       r.notice_deadline_on && `Wypowiedzenie do ${r.notice_deadline_on} (${when(r.notice_deadline_on)})`,
       r.auto_renews ? 'Odnawia się automatycznie' : 'Bez automatycznego odnowienia', r.note],
     summary: rows => { const y = rows.filter(r => r.is_active).reduce((s, r) => s + Number(r.amount) * FACT[r.period], 0); return `Aktywne abonamenty: ok. ${money(y)} rocznie (${money(y / 12)} miesięcznie).`; } },
