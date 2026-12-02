@@ -1,5 +1,5 @@
 // Service worker Skarbiec. Zwiększ V przy każdej nowej wersji aplikacji.
-const V = 'skarbiec-v10';
+const V = 'skarbiec-v11';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'portfel.js', 'wydatki.js', 'dodatki.js', 'kalkulator.js', 'silnik-kredytu.js', 'kredyt.js', 'parametry.js', 'config.js', 'manifest.webmanifest', 'icon.svg'];
 
 self.addEventListener('install', e =>

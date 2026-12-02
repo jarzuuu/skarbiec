@@ -53,6 +53,13 @@ async function showParams() {
   const [d, v, a] = await Promise.all([sb.from('param_defs').select('*').order('sort_order'), sb.from('param_values').select('*').order('valid_from', { ascending: false }), sb.rpc('is_admin')]);
   if (d.error || v.error) { root.replaceChildren(el('p', {}, 'Nie udało się wczytać. Sprawdź, czy w bazie uruchomiono SQL 11.')); return; }
   const t = today(), year = t.slice(0, 4), admin = a.data === true, missing = [];
+  const forGem = async () => {
+    const cur = key => v.data.find(x => x.key === key && x.valid_from <= t);
+    const out = { schema: 'skarbiec-params-v1', today: t,
+      keys: d.data.map(x => ({ key: x.key, label: x.label, unit: x.unit, min: Number(x.min_value), max: Number(x.max_value), yearly: x.yearly })),
+      current: d.data.map(x => { const c = cur(x.key); return c ? { key: x.key, value: Number(c.value), valid_from: c.valid_from, source_url: c.source_url } : { key: x.key, value: null }; }) };
+    try { await navigator.clipboard.writeText(JSON.stringify(out)); toast('Skopiowano. Wklej to do Gema i dopisz polecenie.'); } catch { toast('Nie udało się skopiować do schowka.'); }
+  };
   const sections = Object.entries(CAT).map(([c, title]) => {
     let stale = 0;
     const rows = d.data.filter(x => x.category === c).map(def => {
@@ -70,7 +77,7 @@ async function showParams() {
   root.replaceChildren(
     el('section', { class: 'card' }, el('p', {}, 'Wartości używane w kalkulatorach: limity, stawki, stopy. Każda ma datę obowiązywania i źródło.'),
       missing.length ? el('p', { class: 'warnline' }, `Brakuje aktualnych wartości na ${year}: ${missing.length}.`) : el('p', { class: 'muted' }, 'Wszystkie roczne parametry mają wartość na ten rok.'),
-      admin ? el('button', { class: 'btn', onclick: () => importDialog(showParams) }, 'Importuj JSON') : el('p', { class: 'muted' }, 'Parametry aktualizuje administrator aplikacji.')),
+      admin ? el('div', { class: 'row' }, el('button', { class: 'btn', onclick: () => importDialog(showParams) }, 'Importuj JSON'), el('button', { class: 'btn ghost', onclick: forGem }, 'Skopiuj dane dla Gema')) : el('p', { class: 'muted' }, 'Parametry aktualizuje administrator aplikacji.')),
     ...sections);
 }
 window.SK.showParams = showParams;
