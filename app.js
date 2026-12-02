@@ -180,6 +180,7 @@ async function viewSettings() {
         'Nie wpisuj haseł, PIN-ów, numerów rachunków, PESEL-i ani numerów polis.',
         'Nazwy pozycji mogą być ogólne, np. „konto główne", bez nazwy banku.',
         'Dane trzymamy w Supabase z włączoną izolacją (RLS): widzi je tylko Twoje gospodarstwo.'].map(t => el('li', {}, t)))),
+    window.SK.showParams ? el('section', { class: 'card' }, el('h2', {}, 'Parametry'), el('p', { class: 'muted' }, 'Limity, stawki podatków, stopy i inne wartości używane w kalkulatorach.'), el('button', { class: 'btn ghost', onclick: () => window.SK.showParams() }, 'Zobacz parametry')) : '',
     el('section', { class: 'card' }, el('h2', {}, 'Konto'), el('p', { class: 'muted' }, state.user.email),
       el('button', { class: 'btn danger', onclick: signOut }, 'Wyloguj')));
 

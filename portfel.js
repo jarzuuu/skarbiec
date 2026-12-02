@@ -10,7 +10,7 @@ const LIAB = ['mortgage', 'cash_loan', 'other_loan'];
 const KINDS = { cash: 'Gotówka i konta', deposit: 'Lokaty', wrapper: 'Pokrowiec', bonds: 'Obligacje', investment: 'Inwestycje (akcje, ETF)', real_estate: 'Nieruchomości', mortgage: 'Kredyt hipoteczny', cash_loan: 'Kredyt gotówkowy', other_loan: 'Inne zobowiązanie' };
 const WRAP = { ike: 'IKE', ikze: 'IKZE', ppe: 'PPE', ppk: 'PPK', oki: 'OKI', pepp: 'PEPP', other: 'Inny' };
 const SUB = { deposit: 'Lokata', savings_account: 'Konto oszczędnościowe', ots: 'OTS (3-miesięczne)', ror: 'ROR (roczne)', dor: 'DOR (2-letnie)', tos: 'TOS (3-letnie)', coi: 'COI (4-letnie, inflacyjne)', edo: 'EDO (10-letnie, inflacyjne)', ros: 'ROS (6-letnie, rodzinne)', rod: 'ROD (12-letnie, rodzinne)', corp_bond: 'Obligacje korporacyjne', other: 'Inne' };
-const BEH_LABEL = { interest: 'Oprocentowane', market: 'Rynkowe', manual: 'Wartość ręczna' };
+const BEH_LABEL = { interest: 'Oprocentowane', idle: 'Nie pracują (0% lub brak stopy)', market: 'Rynkowe', manual: 'Wartość ręczna' };
 const cls = id => ((state.data && state.data.classes) || []).find(c => c.id === id);
 const clsName = id => (cls(id) ? cls(id).name : 'Inne');
 const hasRate = p => p.is_liability || (cls(p.class_id) && cls(p.class_id).behaviour === 'interest');
@@ -20,6 +20,7 @@ const ROLES = { emergency_fund: 'Poduszka finansowa', retirement: 'Emerytura', l
 // Słownik objaśnień ("?"). Informacje ogólne; limity i zasady zmieniają się, więc nie podajemy kwot.
 const HELP_DATE = '2026-11';
 const HELP = {
+  crypto: ['Kryptowaluty', 'Bitcoin i inne kryptowaluty. Wartość mocno się zmienia, więc wpisuj aktualną wartość na dzień. Bez oprocentowania. Pamiętaj, że to aktywa o wysokim ryzyku, a ich opodatkowanie ma osobne zasady.'],
   wrapper: ['Pokrowiec', 'To opakowanie podatkowe, np. IKE czy IKZE. Nie jest rodzajem aktywa: w środku mogą leżeć obligacje, akcje, ETF-y albo środki na rachunku. Dodaj osobne pozycje dla różnych aktywów i przypisz im ten sam pokrowiec.'],
   deposits_bonds: ['Lokaty i obligacje', 'Aktywa oprocentowane: lokaty, konta oszczędnościowe i obligacje, także skarbowe (np. inflacyjne czy rodzinne). Wpisz rodzaj i datę zapadalności, a stopę możesz aktualizować w czasie.'],
   stocks_etf: ['Akcje i ETF-y', 'Akcje, ETF-y i fundusze. Wartość zmienia się z rynkiem, więc wpisujesz cyklicznie aktualną wartość, bez oprocentowania.'],
@@ -79,7 +80,7 @@ function calc() {
     if (!p.include_in_net) { excluded++; continue; }
     const a = Number(v.amount);
     if (p.is_liability) debt += a;
-    else { assets += a; const add = (o, k) => { o[k] = (o[k] || 0) + a; }; add(byClass, p.class_id); add(byRole, p.role || 'none'); add(byWrap, p.wrapper_type || 'none'); add(byBeh, (cls(p.class_id) && cls(p.class_id).behaviour) || 'manual'); }
+    else { assets += a; const add = (o, k) => { o[k] = (o[k] || 0) + a; }; add(byClass, p.class_id); add(byRole, p.role || 'none'); add(byWrap, p.wrapper_type || 'none'); const bh = (cls(p.class_id) && cls(p.class_id).behaviour) || 'manual', rt = rate[p.id]; add(byBeh, bh === 'interest' && !(rt && Number(rt.rate) > 0) ? 'idle' : bh); }
   }
   return { latest, rate, assets, debt, net: assets - debt, byClass, byRole, byWrap, byBeh, newest, excluded };
 }
@@ -232,7 +233,7 @@ async function start() {
     bars('Z czego składa się majątek', Object.entries(c.byClass).map(([k, v]) => [clsName(k), v])),
     Object.keys(c.byWrap).some(k => k !== 'none') ? bars('Ile w pokrowcach', Object.entries(c.byWrap).map(([k, v]) => [k === 'none' ? 'Poza pokrowcami' : WRAP[k], v])) : '',
     bars('Do czego służą środki', Object.entries(c.byRole).map(([k, v]) => [ROLES[k], v])),
-    bars('Jak pracują środki', Object.entries(c.byBeh).map(([k, v]) => [BEH_LABEL[k], v])),
+    (() => { const b = bars('Jak pracują środki', Object.entries(c.byBeh).map(([k, v]) => [BEH_LABEL[k], v])); if (b && c.byBeh.idle) b.append(el('p', { class: 'muted' }, `Bez oprocentowania lub bez wpisanej stopy leży ${money(c.byBeh.idle)}. W Kalkulatorze (Koszt pieniądza) sprawdzisz, ile to kosztuje.`)); return b; })(),
     tile || '');
 }
 

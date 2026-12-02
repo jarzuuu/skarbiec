@@ -149,11 +149,11 @@ async function moreTile() {
   for (const r of i.data || []) { const n = daysTo(r.renews_on); if (n <= (r.remind_days_before ?? 30) && n >= -30) due.push([n, `Ubezpieczenie: ${r.name}`, r.renews_on]); }
   due.sort((a, b) => a[0] - b[0]);
   const go = k => () => (k === 'car' ? showCar() : k === 'cat' ? showCategories() : showModule(k));
-  return el('section', { class: 'card' }, el('h2', {}, 'Najbliższe terminy'),
-    due.length ? el('ul', { class: 'list' }, ...due.map(d => el('li', { class: d[0] < 0 ? 'due' : '' }, el('span', {}, d[1]), el('span', { class: 'muted' }, `${d[2]}, ${when(d[2])}`))))
-      : el('p', { class: 'muted' }, 'Brak zbliżających się terminów.'),
-    el('div', { class: 'row' }, ...[['subs', 'Abonamenty'], ['ins', 'Ubezpieczenia'], ['car', 'Auto'], ['lot', 'Loteria'], ['cat', 'Kategorie']]
-      .map(([k, l]) => el('button', { class: 'btn ghost sm', onclick: go(k) }, l))));
+  const terms = due.length ? el('section', { class: 'card' }, el('h2', {}, 'Najbliższe terminy'),
+    el('ul', { class: 'list' }, ...due.map(d => el('li', { class: d[0] < 0 ? 'due' : '' }, el('span', {}, d[1]), el('span', { class: 'muted' }, `${d[2]}, ${when(d[2])}`))))) : '';
+  const shortcuts = el('section', { class: 'card' }, el('h2', {}, 'Moduły'), el('div', { class: 'row' }, ...[['subs', 'Abonamenty'], ['ins', 'Ubezpieczenia'], ['car', 'Auto'], ['lot', 'Loteria'], ['cat', 'Kategorie']]
+    .map(([k, l]) => el('button', { class: 'btn ghost sm', onclick: go(k) }, l))));
+  return el('div', {}, terms, shortcuts);
 }
 
 Object.assign(window.SK, { moreTile, showModule, showCar, showCategories });

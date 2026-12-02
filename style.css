@@ -70,3 +70,5 @@ details.card>summary{margin:0}
 .sched .forecast summary{color:var(--muted)}.sched .suspended{background:var(--tint)}
 .sched .detail{padding:0 0 10px;color:var(--muted);font-size:.88rem}
 @media (min-width:900px){main{max-width:980px}.stats{grid-template-columns:repeat(4,1fr)}.actions{grid-template-columns:repeat(5,1fr)}}
+.pr{display:flex;justify-content:space-between;gap:10px}
+.warnline{color:var(--danger);font-size:.9rem}
