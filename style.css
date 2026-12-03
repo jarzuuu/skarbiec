@@ -75,3 +75,4 @@ details.card>summary{margin:0}
 .goal{margin-bottom:12px}.goal .bar{margin:.35rem 0}
 dialog{max-height:88vh;overflow:auto}
 .gl h3{font:700 1rem system-ui,sans-serif;margin:1rem 0 .25rem}.gl ul{padding-left:1.1rem;margin:.25rem 0}.gl ul.list{padding-left:0}
+.togg{display:flex;align-items:center;gap:8px;margin:0 0 12px}.togg input{width:auto}

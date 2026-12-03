@@ -136,7 +136,8 @@ async function showCategories() {
     el('p', { class: 'muted' }, 'Ukryta kategoria znika z listy przy dodawaniu, ale jej wpisy zostają.'),
     ...data.map(c => el('div', { class: 'item' }, el('strong', {}, c.name + (c.is_hidden ? ' (ukryta)' : '')),
       el('div', { class: 'row' }, el('button', { class: 'btn ghost sm', onclick: () => nameDialog(c) }, 'Zmień nazwę'),
-        el('button', { class: 'btn ghost sm', onclick: async () => { const { error: e } = await sb.from('categories').update({ is_hidden: !c.is_hidden }).eq('id', c.id); if (e) toast(e.message); else again(); } }, c.is_hidden ? 'Pokaż' : 'Ukryj')))));
+        el('button', { class: 'btn ghost sm', onclick: async () => { const { error: e } = await sb.from('categories').update({ is_hidden: !c.is_hidden }).eq('id', c.id); if (e) toast(e.message); else again(); } }, c.is_hidden ? 'Pokaż' : 'Ukryj'),
+        el('button', { class: 'btn danger sm', onclick: async () => { if (!confirm('Usunąć kategorię?')) return; const { error: e } = await sb.from('categories').delete().eq('id', c.id); if (e) toast('Nie można usunąć: kategoria ma wpisy. Ukryj ją albo najpierw usuń jej wpisy.'); else again(); } }, 'Usuń')))));
 }
 
 // ---------- kafelek na Starcie: terminy i skróty ----------

@@ -180,6 +180,8 @@ async function viewSettings() {
         'Nie wpisuj haseł, PIN-ów, numerów rachunków, PESEL-i ani numerów polis.',
         'Nazwy pozycji mogą być ogólne, np. „konto główne", bez nazwy banku.',
         'Dane trzymamy w Supabase z włączoną izolacją (RLS): widzi je tylko Twoje gospodarstwo.'].map(t => el('li', {}, t)))),
+    owner ? el('section', { class: 'card' }, el('h2', {}, 'Dane testowe'), el('p', { class: 'muted' }, 'Usuwa wszystkie dane finansowe gospodarstwa: pozycje, wydatki, przychody, cele, kredyty, abonamenty, ubezpieczenia i loterię. Zostają konto, gospodarstwo, kategorie i klasy aktywów.'),
+      el('button', { class: 'btn danger', onclick: async () => { if (!confirm('Usunąć WSZYSTKIE dane finansowe gospodarstwa? Tego nie da się cofnąć.')) return; if (prompt('Wpisz USUŃ, aby potwierdzić.') !== 'USUŃ') return; const { error } = await sb.rpc('reset_household_data'); if (error) toast(error.message); else { store.del('data'); toast('Dane zostały usunięte.'); go('start'); } } }, 'Usuń wszystkie dane finansowe')) : '',
     window.SK.showParams ? el('section', { class: 'card' }, el('h2', {}, 'Parametry'), el('p', { class: 'muted' }, 'Limity, stawki podatków, stopy i inne wartości używane w kalkulatorach.'), el('button', { class: 'btn ghost', onclick: () => window.SK.showParams() }, 'Zobacz parametry')) : '',
     el('section', { class: 'card' }, el('h2', {}, 'Konto'), el('p', { class: 'muted' }, state.user.email),
       el('button', { class: 'btn danger', onclick: signOut }, 'Wyloguj')));
