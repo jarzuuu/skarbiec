@@ -1,6 +1,6 @@
 // Service worker Skarbiec. Zwiększ V przy każdej nowej wersji aplikacji.
-const V = 'skarbiec-v12';
-const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'portfel.js', 'wydatki.js', 'dodatki.js', 'kalkulator.js', 'silnik-kredytu.js', 'kredyt.js', 'parametry.js', 'cele.js', 'config.js', 'manifest.webmanifest', 'icon.svg'];
+const V = 'skarbiec-v13';
+const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'portfel.js', 'wydatki.js', 'dodatki.js', 'kalkulator.js', 'silnik-kredytu.js', 'kredyt.js', 'parametry.js', 'slownik.js', 'cele.js', 'config.js', 'manifest.webmanifest', 'icon.svg'];
 
 self.addEventListener('install', e =>
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))))

@@ -49,6 +49,7 @@ const HELP = {
 };
 function help(key) {
   return el('button', { type: 'button', class: 'help', 'aria-label': 'Co to jest?', onclick: () => {
+    if (window.SK.glossary && window.SK.glossary[key] && window.SK.showTerm) { window.SK.showTerm(key); return; }
     const [t, x] = HELP[key];
     const d = el('dialog', {}, el('h2', {}, t), el('p', {}, x),
       el('p', { class: 'muted' }, `Informacja ogólna, nie porada. Opis z ${HELP_DATE}; limity i zasady się zmieniają, sprawdź aktualne przepisy.`),

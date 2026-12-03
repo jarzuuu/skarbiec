@@ -73,3 +73,5 @@ details.card>summary{margin:0}
 .pr{display:flex;justify-content:space-between;gap:10px}
 .warnline{color:var(--danger);font-size:.9rem}
 .goal{margin-bottom:12px}.goal .bar{margin:.35rem 0}
+dialog{max-height:88vh;overflow:auto}
+.gl h3{font:700 1rem system-ui,sans-serif;margin:1rem 0 .25rem}.gl ul{padding-left:1.1rem;margin:.25rem 0}.gl ul.list{padding-left:0}
