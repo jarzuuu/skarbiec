@@ -104,6 +104,8 @@ function renderOnboarding() {
           toast('Prośba wysłana. Poczekaj na zatwierdzenie i odśwież.');
         }) }, 'Wyślij prośbę'),
         el('button', { class: 'btn ghost', onclick: () => boot() }, 'Odśwież'))),
+    el('section', { class: 'card' }, el('h2', {}, 'Tylko rozliczenia grupowe'), el('p', { class: 'muted' }, 'Jeśli znajomy zaprosił Cię do wspólnych rachunków, nie musisz zakładać gospodarstwa.'),
+      el('button', { class: 'btn ghost', onclick: () => window.SK.showGroups({ standalone: true }) }, 'Przejdź do grup')),
     el('button', { class: 'btn danger', onclick: signOut }, 'Wyloguj'));
 }
 
@@ -233,6 +235,7 @@ async function boot() {
     else { view.replaceChildren(el('h1', {}, 'Brak połączenia'), el('p', { class: 'muted' }, 'Połącz się z internetem i spróbuj ponownie.'), el('button', { class: 'btn', onclick: boot }, 'Spróbuj ponownie')); return; }
   }
   state.hh ? renderShell() : renderOnboarding();
+  if (window.SK.checkJoin) window.SK.checkJoin();
 }
 
 function registerSW() {
@@ -249,7 +252,7 @@ function registerSW() {
 
 if (sb) sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') renderAuth(); });
 window.addEventListener('online', () => state.offline && boot());
-window.SK = { el, toast, sb, state, store, go };
+window.SK = { el, toast, sb, state, store, go, renderOnboarding };
 registerSW();
 boot();
 })();
