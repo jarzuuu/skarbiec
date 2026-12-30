@@ -120,7 +120,7 @@ function menu() {
     item('Nadpłata kredytu', 'Ile oszczędzisz na odsetkach i o ile skrócisz kredyt albo zmniejszysz ratę, także przy zmiennej stopie.', overpay),
     item('Koszt pieniądza', 'Ile tracisz na koncie bez odsetek, a ile dają obligacje albo nadpłata kredytu.', koszt),
     window.SK.showGroups ? item('Rozliczenia grupowe', 'Podział rachunku na kilka osób: kto zapłacił, kto bierze udział i kto komu ile oddaje.', () => window.SK.showGroups()) : '',
-    window.SK.openPit ? item('Rozliczenie PIT', 'Osobno czy wspólnie z małżonkiem, dzieci, ulgi i działalność. Pokazuje podatek, zwrot lub dopłatę oraz ile oszczędzisz wpłatą na IKZE.', () => window.SK.openPit()) : '',
+    window.SK.openPit ? item('Rozliczenie PIT i IKZE', 'Szacunek z pensji, próg podatkowy, ulgi i ile wpłacić na IKZE do końca roku. Nic nie jest zapisywane.', () => window.SK.openPit()) : '',
     window.SK.openIkze ? item('IKZE: opłacalność długoterminowa', 'Zwrot z PIT, wartość po wypłacie i porównanie z IKE oraz zwykłą inwestycją, z limitami i stawkami z Twojej paczki parametrów.', () => window.SK.openIkze()) : '',
     window.SK.openLoans ? item('Kredyt: harmonogram', 'Pełny harmonogram ze zmienną stopą, dodatkami, nadpłatami i zawieszeniami spłaty.', () => window.SK.openLoans()) : '',
     el('div', { class: 'card empty' }, el('p', { class: 'muted' }, 'Kalkulator obligacji i refinansowanie kredytu: wkrótce.')));
